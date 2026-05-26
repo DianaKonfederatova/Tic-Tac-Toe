@@ -24,7 +24,21 @@ class Game
             Console.WriteLine("     |     |     ");
             Console.WriteLine("--------------------");
 
-            Console.Write($"Игрок {currentPlayer}, выберите свободную клетку (1-9) для хода: ");
+
+            if (CheckWinner(board))
+            {
+                string winner = (currentPlayer == "X") ? "O" : "X";
+                Console.WriteLine($"Поздравляем! Игрок {winner} победил!");
+                break;
+            }
+
+            if (CheckDraw(board))
+            {
+                Console.WriteLine("Ничья! Свободных клеток больше нет.");
+                break;
+            }
+
+            Console.Write($"Игрок {currentPlayer}, выберите свободную клетку (1-9): ");
             string choice = Console.ReadLine();
 
             if (int.TryParse(choice, out int cellNumber) && cellNumber >= 1 && cellNumber <= 9)
@@ -38,8 +52,6 @@ class Game
                     if (currentPlayer == "X")
                     {
                         currentPlayer = "O";
-
-
                     }
                     else
                     {
@@ -51,6 +63,43 @@ class Game
             }
         
         }
+
+    }
+
+     public static bool CheckWinner(string[] b)
+        {
+            int[][] winLines = new int[][]
+            {
+                new[] {0, 1, 2}, new[] {3, 4, 5}, new[] {6, 7, 8}, // Горизонтали
+                new[] {0, 3, 6}, new[] {1, 4, 7}, new[] {2, 5, 8}, // Вертикали
+                new[] {0, 4, 8}, new[] {2, 4, 6}   
+                
+            };
+
+            foreach (var line in winLines)
+            {
+                if (b[line[0]] == b[line[1]] && b[line[1]] == b[line[2]])
+                {
+                    return true;
+                }
+            
+            }
+            return false;
+        
+        }
+
+    public static bool CheckDraw(string[] b)
+    {
+        foreach (string cell in b)
+        {
+            if (cell != "X" && cell != "O")
+            {
+                return false;
+            }
+        }
+        
+        return true;
+            
     }
     
 }
