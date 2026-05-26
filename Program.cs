@@ -1,6 +1,6 @@
 ﻿using System;
 
-class Game
+public class Game
 {
     static void Main(string[] args)
     {
