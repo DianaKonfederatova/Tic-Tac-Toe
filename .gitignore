@@ -1,0 +1,12 @@
+# Временные папки сборки .NET
+[Bb]in/
+[Oo]bj/
+
+# Настройки Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Результаты тестов
+TestResults/
