@@ -1,5 +1,5 @@
 # Tic Tac Toe Game
- 
+A  implementation of the Tic-Tac-Toe game in C#, built as a demonstration of clean code, automated testing, and professional Git workflow practices.
 ### Game Rules
 * **Players:** The game requires two players taking turns.
 * **Board:** Played on a 3x3 squares grid.
